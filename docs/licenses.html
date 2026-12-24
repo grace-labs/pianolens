@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PianoLens — Licencias / Licenses</title>
+  <style>
+    :root { --bg:#f7f4ff; --card:#fff; --ink:#261a47; --muted:#5c4d85; --accent:#6c4cf6; --border:#e6defc; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--ink); line-height:1.65; }
+    .wrap { max-width:760px; margin:0 auto; padding:32px 20px 56px; }
+    .top { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:24px; }
+    .brand { font-size:1.4rem; font-weight:800; color:var(--accent); text-decoration:none; }
+    .lang { display:flex; gap:8px; }
+    .lang button { border:1px solid var(--border); background:#fff; color:var(--ink); padding:6px 14px; border-radius:999px; cursor:pointer; font-weight:600; }
+    .lang button.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:20px; padding:28px; box-shadow:0 8px 24px rgba(38,26,71,.06); }
+    h1 { margin:0 0 12px; font-size:1.7rem; }
+    h2 { margin-top:22px; font-size:1.12rem; color:var(--accent); }
+    .notice { background:#faf8ff; border:1px solid var(--border); border-radius:12px; padding:12px 16px; font-family:ui-monospace,Consolas,monospace; font-size:.92rem; }
+    .hidden { display:none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="index.html">PianoLens</a>
+      <div class="lang">
+        <button id="btn-es" class="active" onclick="setLang('es')">Español</button>
+        <button id="btn-en" onclick="setLang('en')">English</button>
+      </div>
+    </div>
+
+    <div class="card" id="es">
+      <h1>Licencias y avisos legales</h1>
+
+      <h2>Lector de partituras (homr)</h2>
+      <div class="notice">Uses homr (https://github.com/liebharc/homr), licensed under AGPL-3.0</div>
+      <p>PianoLens utiliza la biblioteca <code>homr</code> como módulo independiente conforme al permiso adicional de la sección 7 de su licencia (<code>LICENSE_EXCEPTION.md</code>). El código fuente correspondiente de <code>homr/</code> utilizado por esta aplicación está disponible públicamente bajo AGPL-3.0 en:<br>
+      <a href="https://github.com/grace-labs/pianolens/tree/main/homr">https://github.com/grace-labs/pianolens/tree/main/homr</a></p>
+
+      <h2>Modelos de reconocimiento musical</h2>
+      <p>Modelos basados en los pesos de <code>homr</code> (optimizados mediante cuantización FP16/INT8) y licenciados bajo <a href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)</a>.</p>
+
+      <h2>Sonido de piano</h2>
+      <p>Salamander Grand Piano por Alexander Holm, licenciado bajo <a href="https://creativecommons.org/licenses/by/3.0/">Creative Commons Attribution 3.0 (CC BY 3.0)</a>.</p>
+
+      <h2>Tipografía</h2>
+      <p>Fredoka, licenciada bajo <a href="https://openfontlicense.org/">SIL Open Font License 1.1</a>.</p>
+    </div>
+
+    <div class="card hidden" id="en">
+      <h1>Open-Source Licenses &amp; Credits</h1>
+
+      <h2>Sheet Music Reader (homr)</h2>
+      <div class="notice">Uses homr (https://github.com/liebharc/homr), licensed under AGPL-3.0</div>
+      <p>PianoLens uses the <code>homr</code> library combined as an independent module under its Section 7 additional permission (<code>LICENSE_EXCEPTION.md</code>). The Corresponding Source of the <code>homr/</code> library used in this application is publicly available under AGPL-3.0 at:<br>
+      <a href="https://github.com/grace-labs/pianolens/tree/main/homr">https://github.com/grace-labs/pianolens/tree/main/homr</a></p>
+
+      <h2>Optical Music Recognition Models</h2>
+      <p>Adapted from <code>homr</code> model weights via FP16/INT8 quantization, licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)</a>.</p>
+
+      <h2>Piano Samples</h2>
+      <p>Salamander Grand Piano by Alexander Holm, licensed under <a href="https://creativecommons.org/licenses/by/3.0/">Creative Commons Attribution 3.0 (CC BY 3.0)</a>.</p>
+
+      <h2>Typography</h2>
+      <p>Fredoka font, licensed under the <a href="https://openfontlicense.org/">SIL Open Font License 1.1</a>.</p>
+    </div>
+  </div>
+
+  <script>
+    function setLang(lang) {
+      document.getElementById('es').classList.toggle('hidden', lang !== 'es');
+      document.getElementById('en').classList.toggle('hidden', lang !== 'en');
+      document.getElementById('btn-es').classList.toggle('active', lang === 'es');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      document.documentElement.lang = lang;
+    }
+    if (location.hash === '#en' || (!location.hash && navigator.language.startsWith('en'))) setLang('en');
+  </script>
+</body>
+</html>
